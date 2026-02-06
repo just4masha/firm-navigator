@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Target Firms | Masha's PE Job Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e14;
+            --bg-secondary: #111821;
+            --bg-card: #161d27;
+            --bg-card-hover: #1c2430;
+            --bg-modal: #131a23;
+            --accent-gold: #c9a962;
+            --accent-gold-dim: rgba(201, 169, 98, 0.15);
+            --accent-copper: #b87333;
+            --accent-green: #4a9d7c;
+            --accent-green-dim: rgba(74, 157, 124, 0.15);
+            --accent-red: #c75a5a;
+            --accent-red-dim: rgba(199, 90, 90, 0.15);
+            --text-primary: #e8e6e3;
+            --text-secondary: #9ba1a9;
+            --text-muted: #6b737d;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-gold: rgba(201, 169, 98, 0.3);
+            --tag-energy: #2d5a4a;
+            --tag-infra: #3d4a6b;
+            --tag-industrial: #5a4a3d;
+            --tag-shipping: #3d5a6b;
+            --tag-pe: #4a3d5a;
+            --tag-commodities: #5a4a2d;
+            --warm-intro-glow: rgba(201, 169, 98, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(45, 90, 74, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 110%, rgba(61, 74, 107, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 30% at 50% 50%, rgba(201, 169, 98, 0.03) 0%, transparent 50%);
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Header */
+        header {
+            padding: 3rem 0 2rem;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 3rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        h1 span { color: var(--accent-gold); }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .stats { display: flex; gap: 2rem; }
+
+        .stat { text-align: center; }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .filter-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 2rem;
+            font-family: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-gold-dim);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .search-box input::placeholder { color: var(--text-muted); }
+
+        .search-box::before {
+            content: "⌕";
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* Grid */
+        .firms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 1.25rem;
+            padding-bottom: 4rem;
+        }
+
+        /* Firm card */
+        .firm-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+            position: relative;
+        }
+
+        .firm-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .firm-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(201, 169, 98, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .firm-card:hover::before { opacity: 1; }
+
+        .firm-card.warm-intro {
+            background: linear-gradient(135deg, var(--warm-intro-glow), var(--bg-card));
+            border-color: rgba(201, 169, 98, 0.25);
+        }
+
+        .firm-card.relevant {
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .firm-card.not-relevant {
+            opacity: 0.5;
+            border-left: 3px solid var(--accent-red);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .firm-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            gap: 0.5rem;
+        }
+
+        .firm-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .firm-card.warm-intro .firm-name { color: var(--accent-gold); }
+
+        .warm-badge {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .jurisdiction {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 1rem;
+            white-space: nowrap;
+        }
+
+        .firm-description {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .sector-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sector-tag {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            background: var(--tag-infra);
+        }
+
+        .sector-tag.energy { background: var(--tag-energy); }
+        .sector-tag.infrastructure { background: var(--tag-infra); }
+        .sector-tag.industrials { background: var(--tag-industrial); }
+        .sector-tag.shipping { background: var(--tag-shipping); }
+        .sector-tag.pe { background: var(--tag-pe); }
+        .sector-tag.commodities { background: var(--tag-commodities); }
+
+        /* Leads section */
+        .leads-section {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .leads-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .leads-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .add-lead-btn {
+            background: transparent;
+            border: 1px dashed var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-lead-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .lead-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            margin-bottom: 0.4rem;
+            gap: 0.5rem;
+        }
+
+        .lead-info { flex: 1; }
+
+        .lead-name {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .lead-name a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .lead-name a:hover { color: var(--accent-gold); }
+
+        .lead-role {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .lead-connection {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .lead-actions {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .lead-action-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.2rem;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            transition: all 0.2s;
+        }
+
+        .lead-action-btn:hover {
+            opacity: 1;
+            color: var(--accent-red);
+        }
+
+        /* Relevance section */
+        .relevance-section {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .relevance-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .relevance-btn {
+            flex: 1;
+            padding: 0.4rem 0.6rem;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .relevance-btn:hover { border-color: var(--text-muted); }
+
+        .relevance-btn.relevant {
+            background: var(--accent-green-dim);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .relevance-btn.not-relevant {
+            background: var(--accent-red-dim);
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .relevance-reason {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding: 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            font-style: italic;
+        }
+
+        .firm-notes {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .firm-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.5rem;
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        .firm-link:hover { opacity: 0.8; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-modal);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-btn:hover {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        .modal-btn.primary {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--bg-primary);
+            font-weight: 500;
+        }
+
+        .modal-btn.primary:hover {
+            background: #d4b46e;
+        }
+
+        /* Priority section */
+        .priority-section { margin-bottom: 2rem; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+        }
+
+        /* Empty state */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Data actions */
+        .data-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: auto;
+        }
+
+        .data-btn {
+            padding: 0.4rem 0.8rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .data-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .header-content { flex-direction: column; align-items: flex-start; }
+            .firms-grid { grid-template-columns: 1fr; }
+            .filters { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>Target <span>Firms</span></h1>
+                    <p class="subtitle">PE & Infrastructure — Mid-market, Value-add Focus</p>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number" id="total-count">0</div>
+                        <div class="stat-label">Total Firms</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="warm-count">0</div>
+                        <div class="stat-label">Warm Intros</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="relevant-count">0</div>
+                        <div class="stat-label">Relevant</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="filters">
+            <div class="filter-group">
+                <span class="filter-label">Filter:</span>
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="warm">Warm Intros</button>
+                <button class="filter-btn" data-filter="relevant">Relevant</button>
+                <button class="filter-btn" data-filter="unreviewed">Unreviewed</button>
+                <button class="filter-btn" data-filter="energy">Energy</button>
+                <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+                <button class="filter-btn" data-filter="industrials">Industrials</button>
+                <button class="filter-btn" data-filter="commodities">Commodities</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search firms or leads...">
+            </div>
+            <div class="data-actions">
+                <button class="data-btn" onclick="exportData()">Export JSON</button>
+                <button class="data-btn" onclick="document.getElementById('import-file').click()">Import</button>
+                <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+            </div>
+        </div>
+
+        <div class="priority-section" id="warm-intro-section">
+            <div class="section-header">
+                <span class="section-title">★ Priority — Warm Introductions</span>
+                <span class="section-line"></span>
+            </div>
+            <div class="firms-grid" id="warm-firms"></div>
+        </div>
+
+        <div class="firms-grid" id="firms-grid"></div>
+    </div>
+
+    <!-- Add Lead Modal -->
+    <div class="modal-overlay" id="add-lead-modal">
+        <div class="modal">
+            <h2>Add Lead</h2>
+            <div class="form-group">
+                <label>Name *</label>
+                <input type="text" id="lead-name" placeholder="e.g. John Smith">
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <input type="text" id="lead-role" placeholder="e.g. Investment Director">
+            </div>
+            <div class="form-group">
+                <label>Connection Type</label>
+                <select id="lead-connection-type">
+                    <option value="">Select...</option>
+                    <option value="warm">Warm Intro</option>
+                    <option value="2nd-degree">2nd Degree</option>
+                    <option value="alumni">Alumni Network</option>
+                    <option value="industry">Industry Connection</option>
+                    <option value="cold">Cold / No Connection</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Connection Details</label>
+                <input type="text" id="lead-connection" placeholder="e.g. via Ludo Higgin">
+            </div>
+            <div class="form-group">
+                <label>LinkedIn URL</label>
+                <input type="text" id="lead-linkedin" placeholder="https://linkedin.com/in/...">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="closeModal('add-lead-modal')">Cancel</button>
+                <button class="modal-btn primary" onclick="saveLead()">Add Lead</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Relevance Modal -->
+    <div class="modal-overlay" id="relevance-modal">
+        <div class="modal">
+            <h2>Set Relevance</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;" id="relevance-firm-name"></p>
+            <div class="form-group">
+                <label>Status</label>
+                <div class="relevance-buttons" style="margin-top: 0.5rem;">
+                    <button class="relevance-btn" data-value="relevant" onclick="selectRelevance('relevant')">✓ Relevant</button>
+                    <button class="relevance-btn" data-value="not-relevant" onclick="selectRelevance('not-relevant')">✗ Not Relevant</button>
+                    <button class="relevance-btn" data-value="null" onclick="selectRelevance(null)">Clear</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Reason (optional)</label>
+                <textarea id="relevance-reason" placeholder="Why is this firm relevant or not relevant?"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" onclick="closeModal('relevance-modal')">Cancel</button>
+                <button class="modal-btn primary" onclick="saveRelevance()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base firm data
+        const baseFirmsData = [
+            {
+                id: "ik-partners",
+                name: "IK Partners",
+                jurisdiction: "United Kingdom / Europe",
+                source: "Manual addition",
+                description: "Pan-European mid-market private equity firm. Invests in Benelux, DACH, France, Nordics, and UK. Strong industrials and healthcare focus.",
+                sectors: ["Industrials", "Healthcare", "Mid-market PE"],
+                url: "https://www.ikpartners.com/",
+                notes: "Strong industrials focus aligns with Masha's background",
+                warmIntro: true,
+                leads: [
+                    { id: "l1", name: "Thomas Grob", role: "Managing Partner", connectionType: "warm", connection: "Connected to Jean Pierre Mustier", linkedin: "" }
+                ]
+            },
+            {
+                id: "i-squared",
+                name: "I Squared Capital",
+                jurisdiction: "Global (London office)",
+                source: "Manual addition",
+                description: "Global infrastructure investor with $40B+ AUM. Energy, utilities, transport, digital infrastructure, and environmental services.",
+                sectors: ["Infrastructure", "Energy", "Transport", "Utilities"],
+                url: "https://www.isquaredcapital.com/",
+                notes: "Major infra player with energy focus",
+                warmIntro: true,
+                leads: [
+                    { id: "l2", name: "Philippe Lenoble", role: "Managing Partner", connectionType: "warm", connection: "Ex Tikehau PE co-head, connected to Jean Pierre Mustier", linkedin: "" }
+                ]
+            },
+            {
+                id: "mml-capital",
+                name: "MML Capital Partners",
+                jurisdiction: "United Kingdom",
+                source: "Manual addition",
+                description: "Mid-market private equity firm focused on buyouts in Northern Europe and UK. Strong industrials and business services focus.",
+                sectors: ["Industrials", "Business Services", "Mid-market PE"],
+                url: "https://www.mmlcapital.com/",
+                notes: "Mid-market buyout focus; good fit for Masha's industrials/ops background",
+                warmIntro: true,
+                leads: [
+                    { id: "l3", name: "Will Stewart", role: "Investment Director", connectionType: "warm", connection: "Via Ludo Higgin", linkedin: "https://www.linkedin.com/in/will-stewart/" },
+                    { id: "l4", name: "Javier Perez", role: "Associate", connectionType: "alumni", connection: "LBS graduate", linkedin: "" }
+                ]
+            },
+            {
+                id: "igneo",
+                name: "Igneo Infrastructure Partners",
+                jurisdiction: "Global (London office)",
+                source: "Manual addition",
+                description: "Global infrastructure manager (formerly First Sentier Investors Infrastructure). Core/core-plus infrastructure across transport, utilities, social infra.",
+                sectors: ["Infrastructure", "Utilities", "Transport"],
+                url: "https://www.igneoip.com/",
+                notes: "Large global infra manager with London presence",
+                warmIntro: false,
+                leads: [
+                    { id: "l5", name: "Moritz Lindhorst", role: "Infrastructure Director", connectionType: "2nd-degree", connection: "Known via Thomas", linkedin: "" }
+                ]
+            },
+            {
+                id: "brookfield",
+                name: "Brookfield Asset Management",
+                jurisdiction: "Global (London office)",
+                source: "Manual addition",
+                description: "One of the world's largest alternative asset managers. Infrastructure, renewable power, real estate, private equity, credit.",
+                sectors: ["Infrastructure", "Energy", "Real Estate", "Private Equity"],
+                url: "https://www.brookfield.com/",
+                notes: "Massive global player - long shot but good LBS network presence",
+                warmIntro: false,
+                leads: [
+                    { id: "l6", name: "James Underwood", role: "Senior Associate", connectionType: "alumni", connection: "LBS MBA, ex EOG Resources & ExxonMobil", linkedin: "" }
+                ]
+            },
+            {
+                id: "galena",
+                name: "Galena Funds",
+                jurisdiction: "Switzerland / Global",
+                source: "Manual addition",
+                description: "Commodities-focused asset manager. Physical commodities trading strategies.",
+                sectors: ["Commodities", "Trading"],
+                url: "https://www.galenaam.com/",
+                notes: "Direct commodities trading experience match",
+                warmIntro: false,
+                leads: [
+                    { id: "l7", name: "Maximilian Tomei", role: "CEO & Co-PM", connectionType: "industry", connection: "Former physical commodities trader at Cargill (~2000)", linkedin: "" }
+                ]
+            },
+            {
+                id: "jain-global",
+                name: "Jain Global",
+                jurisdiction: "Global",
+                source: "Manual addition",
+                description: "Multi-strategy hedge fund with commodities desk.",
+                sectors: ["Commodities", "Multi-Strategy", "Hedge Fund"],
+                url: "https://www.jainglobal.com/",
+                notes: "Litasco connection - strong alumni network potential",
+                warmIntro: false,
+                leads: [
+                    { id: "l8", name: "Yves M.", role: "PM, Commodities", connectionType: "industry", connection: "Litasco SA alum (same time as Masha)", linkedin: "" }
+                ]
+            },
+            {
+                id: "3i",
+                name: "3i",
+                jurisdiction: "United Kingdom",
+                source: "BVCA UK GPs",
+                description: "International investment manager focused on mid-market private equity, infrastructure and debt management.",
+                sectors: ["Infrastructure", "Energy", "Industrials"],
+                url: "https://www.3i.com/",
+                notes: "Large/global manager; probably long-shot but relevant sector exposure",
+                warmIntro: false,
+                leads: []
+            },
+            {
+                id: "gip",
+                name: "Global Infrastructure Partners",
+                jurisdiction: "United Kingdom",
+                source: "BVCA UK GPs",
+                description: "Global, independent infrastructure investor.",
+                sectors: ["Infrastructure", "Energy", "Industrials"],
+                url: "https://www.global-infra.com/",
+                notes: "Large/global manager; probably long-shot but relevant sector exposure",
+                warmIntro: false,
+                leads: []
+            },
+            {
+                id: "permira",
+                name: "Permira Advisers",
+                jurisdiction: "United Kingdom",
+                source: "BVCA UK GPs",
+                description: "International private equity firm focused on consumer, healthcare, financial services, industrials and technology.",
+                sectors: ["Industrials", "Healthcare", "Technology"],
+                url: "https://www.permira.com/",
+                notes: "Large/global manager; probably long-shot but relevant sector exposure",
+                warmIntro: false,
+                leads: []
+            },
+            {
+                id: "zouk",
+                name: "Zouk Capital LLP",
+                jurisdiction: "United Kingdom",
+                source: "BVCA UK GPs",
+                description: "Private equity firm investing in sustainable and environmentally-focused businesses.",
+                sectors: ["Sustainable Infrastructure", "Energy Transition"],
+                url: "https://www.zouk.com/",
+                notes: "Smaller UK sustainable infra PE with some energy infra exposure",
+                warmIntro: false,
+                leads: []
+            },
+            {
+                id: "actis",
+                name: "Actis",
+                jurisdiction: "London / Global",
+                source: "ALFI fund list",
+                description: "Global EM infrastructure & energy; Actis Energy series funds.",
+                sectors: ["Energy", "Infrastructure", "Emerging Markets"],
+                url: "https://www.act.is/",
+                notes: "Strong EM energy focus - good fit for Ukraine/emerging markets experience",
+                warmIntro: false,
+                leads: []
+            },
+            {
+                id: "icg",
+                name: "ICG",
+                jurisdiction: "London / Luxembourg",
+                source: "ALFI fund list",
+                description: "Direct & fund investment manager; runs ICG Infrastructure Equity Fund.",
+                sectors: ["Infrastructure", "Private Equity", "Private Credit"],
+                url: "https://www.icgam.com/",
+                notes: "Diversified alternatives manager with infra arm",
+                warmIntro: false,
+                leads: []
+            },
+            {
+                id: "eip",
+                name: "Energy Infrastructure Partners",
+                jurisdiction: "Switzerland / Luxembourg",
+                source: "ALFI fund list",
+                description: "Specialist energy infrastructure investor (mid- to large-cap assets, heavy energy-transition tilt).",
+                sectors: ["Energy", "Infrastructure", "Energy Transition"],
+                url: "https://www.energy-infrastructure-partners.com/",
+                notes: "Pure-play energy infra - strong sector fit",
+                warmIntro: false,
+                leads: []
+            },
+            {
+                id: "cquake",
+                name: "Cquake Shipping Fund",
+                jurisdiction: "Luxembourg",
+                source: "CSSF AIFM register",
+                description: "Shipping-focused private fund GP.",
+                sectors: ["Shipping", "Maritime"],
+                url: "",
+                notes: "Niche shipping focus - matches Masha's vessel/tanker experience",
+                warmIntro: false,
+                leads: []
+            }
+        ];
+
+        // Add Kevin Simmons as a general contact (not tied to a specific firm yet)
+        const generalContacts = [
+            { id: "gc1", name: "Kevin Simmons", role: "VC Investor", connectionType: "2nd-degree", connection: "Via Judith Munyurwa; 15 years at Chevron as engineer", linkedin: "" }
+        ];
+
+        // State
+        let firmsData = [];
+        let currentFirmId = null;
+        let selectedRelevance = null;
+
+        // LocalStorage keys
+        const STORAGE_KEY = 'masha-firms-data';
+
+        // Initialize
+        function init() {
+            loadData();
+            renderFirms();
+            updateStats();
+            setupEventListeners();
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                // Merge saved data with base data (in case new firms were added)
+                firmsData = baseFirmsData.map(baseFirm => {
+                    const savedFirm = parsed.find(f => f.id === baseFirm.id);
+                    if (savedFirm) {
+                        return { ...baseFirm, ...savedFirm, leads: savedFirm.leads || baseFirm.leads };
+                    }
+                    return { ...baseFirm };
+                });
+                // Add any new firms from base that aren't in saved
+                baseFirmsData.forEach(baseFirm => {
+                    if (!firmsData.find(f => f.id === baseFirm.id)) {
+                        firmsData.push({ ...baseFirm });
+                    }
+                });
+            } else {
+                firmsData = baseFirmsData.map(f => ({ ...f, leads: [...(f.leads || [])] }));
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(firmsData));
+        }
+
+        function getSectorClass(sector) {
+            const s = sector.toLowerCase();
+            if (s.includes('energy') || s.includes('renewables')) return 'energy';
+            if (s.includes('infrastructure') || s.includes('utilities')) return 'infrastructure';
+            if (s.includes('industrial') || s.includes('business')) return 'industrials';
+            if (s.includes('shipping') || s.includes('maritime')) return 'shipping';
+            if (s.includes('pe') || s.includes('equity') || s.includes('credit')) return 'pe';
+            if (s.includes('commodit') || s.includes('trading')) return 'commodities';
+            return '';
+        }
+
+        function createFirmCard(firm, index) {
+            const card = document.createElement('div');
+            let classes = 'firm-card';
+            if (firm.warmIntro) classes += ' warm-intro';
+            if (firm.relevance === 'relevant') classes += ' relevant';
+            if (firm.relevance === 'not-relevant') classes += ' not-relevant';
+            card.className = classes;
+            card.style.animationDelay = `${index * 0.05}s`;
+
+            const sectorsHtml = firm.sectors.map(s =>
+                `<span class="sector-tag ${getSectorClass(s)}">${s}</span>`
+            ).join('');
+
+            const leadsHtml = firm.leads && firm.leads.length > 0 ? firm.leads.map(lead => `
+                <div class="lead-item">
+                    <div class="lead-info">
+                        <div class="lead-name">${lead.linkedin ? `<a href="${lead.linkedin}" target="_blank">${lead.name} ↗</a>` : lead.name}</div>
+                        <div class="lead-role">${lead.role || ''}</div>
+                        ${lead.connection ? `<div class="lead-connection">${lead.connectionType === 'warm' ? '★ ' : ''}${lead.connection}</div>` : ''}
+                    </div>
+                    <div class="lead-actions">
+                        <button class="lead-action-btn" onclick="removeLead('${firm.id}', '${lead.id}')" title="Remove">✕</button>
+                    </div>
+                </div>
+            `).join('') : '<p style="color: var(--text-muted); font-size: 0.8rem; font-style: italic;">No leads yet</p>';
+
+            const relevanceHtml = firm.relevanceReason ?
+                `<div class="relevance-reason">${firm.relevanceReason}</div>` : '';
+
+            card.innerHTML = `
+                <div class="firm-header">
+                    <h3 class="firm-name">${firm.name}</h3>
+                    <div style="display: flex; gap: 0.4rem; align-items: center;">
+                        ${firm.warmIntro ? '<span class="warm-badge">Warm</span>' : ''}
+                        <span class="jurisdiction">${firm.jurisdiction}</span>
+                    </div>
+                </div>
+                <p class="firm-description">${firm.description}</p>
+                <div class="sector-tags">${sectorsHtml}</div>
+                <p class="firm-notes">${firm.notes}</p>
+                ${firm.url ? `<a href="${firm.url}" target="_blank" class="firm-link">Visit website →</a>` : ''}
+
+                <div class="leads-section">
+                    <div class="leads-header">
+                        <span class="leads-title">Leads & Contacts</span>
+                        <button class="add-lead-btn" onclick="openAddLeadModal('${firm.id}')">+ Add</button>
+                    </div>
+                    ${leadsHtml}
+                </div>
+
+                <div class="relevance-section">
+                    <div class="relevance-buttons">
+                        <button class="relevance-btn ${firm.relevance === 'relevant' ? 'relevant' : ''}" onclick="openRelevanceModal('${firm.id}')">
+                            ${firm.relevance === 'relevant' ? '✓ Relevant' : firm.relevance === 'not-relevant' ? '✗ Not Relevant' : '○ Set Relevance'}
+                        </button>
+                    </div>
+                    ${relevanceHtml}
+                </div>
+            `;
+
+            return card;
+        }
+
+        function renderFirms(filter = 'all', searchTerm = '') {
+            const firmsGrid = document.getElementById('firms-grid');
+            const warmFirmsGrid = document.getElementById('warm-firms');
+            const warmSection = document.getElementById('warm-intro-section');
+
+            firmsGrid.innerHTML = '';
+            warmFirmsGrid.innerHTML = '';
+
+            let filtered = [...firmsData];
+
+            // Apply filter
+            if (filter === 'warm') {
+                filtered = filtered.filter(f => f.warmIntro);
+            } else if (filter === 'relevant') {
+                filtered = filtered.filter(f => f.relevance === 'relevant');
+            } else if (filter === 'unreviewed') {
+                filtered = filtered.filter(f => !f.relevance);
+            } else if (filter !== 'all') {
+                filtered = filtered.filter(f =>
+                    f.sectors.some(s => s.toLowerCase().includes(filter.toLowerCase()))
+                );
+            }
+
+            // Apply search
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(f =>
+                    f.name.toLowerCase().includes(term) ||
+                    f.description.toLowerCase().includes(term) ||
+                    f.notes.toLowerCase().includes(term) ||
+                    f.sectors.some(s => s.toLowerCase().includes(term)) ||
+                    (f.leads && f.leads.some(l =>
+                        l.name.toLowerCase().includes(term) ||
+                        (l.role && l.role.toLowerCase().includes(term)) ||
+                        (l.connection && l.connection.toLowerCase().includes(term))
+                    ))
+                );
+            }
+
+            // Separate warm intros
+            const warmFirms = filtered.filter(f => f.warmIntro);
+            const otherFirms = filtered.filter(f => !f.warmIntro);
+
+            // Show warm intro section
+            if (warmFirms.length > 0 && filter !== 'warm') {
+                warmSection.style.display = 'block';
+                warmFirms.forEach((firm, i) => {
+                    warmFirmsGrid.appendChild(createFirmCard(firm, i));
+                });
+            } else {
+                warmSection.style.display = 'none';
+            }
+
+            // Render main grid
+            const toRender = filter === 'warm' ? warmFirms : otherFirms;
+
+            if (toRender.length === 0 && warmFirms.length === 0) {
+                firmsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No firms match your criteria</h3>
+                        <p>Try adjusting your filters or search term</p>
+                    </div>
+                `;
+            } else {
+                toRender.forEach((firm, i) => {
+                    firmsGrid.appendChild(createFirmCard(firm, i));
+                });
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('total-count').textContent = firmsData.length;
+            document.getElementById('warm-count').textContent = firmsData.filter(f => f.warmIntro).length;
+            document.getElementById('relevant-count').textContent = firmsData.filter(f => f.relevance === 'relevant').length;
+        }
+
+        function setupEventListeners() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderFirms(btn.dataset.filter, document.getElementById('search').value);
+                });
+            });
+
+            document.getElementById('search').addEventListener('input', (e) => {
+                const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+                renderFirms(activeFilter, e.target.value);
+            });
+
+            // Close modals on overlay click
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) closeModal(overlay.id);
+                });
+            });
+        }
+
+        // Modal functions
+        function openAddLeadModal(firmId) {
+            currentFirmId = firmId;
+            document.getElementById('lead-name').value = '';
+            document.getElementById('lead-role').value = '';
+            document.getElementById('lead-connection-type').value = '';
+            document.getElementById('lead-connection').value = '';
+            document.getElementById('lead-linkedin').value = '';
+            document.getElementById('add-lead-modal').classList.add('active');
+        }
+
+        function openRelevanceModal(firmId) {
+            currentFirmId = firmId;
+            const firm = firmsData.find(f => f.id === firmId);
+            document.getElementById('relevance-firm-name').textContent = firm.name;
+            document.getElementById('relevance-reason').value = firm.relevanceReason || '';
+            selectedRelevance = firm.relevance || null;
+
+            document.querySelectorAll('#relevance-modal .relevance-btn').forEach(btn => {
+                btn.classList.remove('relevant', 'not-relevant');
+                if (btn.dataset.value === selectedRelevance) {
+                    btn.classList.add(selectedRelevance);
+                }
+            });
+
+            document.getElementById('relevance-modal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            currentFirmId = null;
+        }
+
+        function selectRelevance(value) {
+            selectedRelevance = value;
+            document.querySelectorAll('#relevance-modal .relevance-btn').forEach(btn => {
+                btn.classList.remove('relevant', 'not-relevant');
+                if (btn.dataset.value === value) {
+                    btn.classList.add(value);
+                }
+            });
+        }
+
+        function saveLead() {
+            const name = document.getElementById('lead-name').value.trim();
+            if (!name) {
+                alert('Please enter a name');
+                return;
+            }
+
+            const lead = {
+                id: 'l' + Date.now(),
+                name: name,
+                role: document.getElementById('lead-role').value.trim(),
+                connectionType: document.getElementById('lead-connection-type').value,
+                connection: document.getElementById('lead-connection').value.trim(),
+                linkedin: document.getElementById('lead-linkedin').value.trim()
+            };
+
+            const firm = firmsData.find(f => f.id === currentFirmId);
+            if (!firm.leads) firm.leads = [];
+            firm.leads.push(lead);
+
+            // Check if this makes it a warm intro
+            if (lead.connectionType === 'warm' && !firm.warmIntro) {
+                firm.warmIntro = true;
+            }
+
+            saveData();
+            closeModal('add-lead-modal');
+            renderFirms(document.querySelector('.filter-btn.active').dataset.filter, document.getElementById('search').value);
+            updateStats();
+        }
+
+        function removeLead(firmId, leadId) {
+            if (!confirm('Remove this lead?')) return;
+
+            const firm = firmsData.find(f => f.id === firmId);
+            firm.leads = firm.leads.filter(l => l.id !== leadId);
+
+            // Check if still has warm intros
+            const hasWarmLead = firm.leads.some(l => l.connectionType === 'warm');
+            if (!hasWarmLead) {
+                // Check original data
+                const originalFirm = baseFirmsData.find(f => f.id === firmId);
+                firm.warmIntro = originalFirm ? originalFirm.warmIntro : false;
+            }
+
+            saveData();
+            renderFirms(document.querySelector('.filter-btn.active').dataset.filter, document.getElementById('search').value);
+            updateStats();
+        }
+
+        function saveRelevance() {
+            const firm = firmsData.find(f => f.id === currentFirmId);
+            firm.relevance = selectedRelevance;
+            firm.relevanceReason = document.getElementById('relevance-reason').value.trim();
+
+            saveData();
+            closeModal('relevance-modal');
+            renderFirms(document.querySelector('.filter-btn.active').dataset.filter, document.getElementById('search').value);
+            updateStats();
+        }
+
+        // Export/Import
+        function exportData() {
+            const dataStr = JSON.stringify(firmsData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `masha-firms-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        firmsData = imported;
+                        saveData();
+                        renderFirms();
+                        updateStats();
+                        alert('Data imported successfully!');
+                    }
+                } catch (err) {
+                    alert('Error importing data: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
